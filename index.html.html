@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samra Arshad — QA Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B1220;
+    --bg-sheet: #0E1729;
+    --grid-line: #1E2A3F;
+    --paper: #EDEFF3;
+    --paper-dim: #94A2B8;
+    --amber: #FFB347;
+    --teal: #5EEAD4;
+    --red: #FF6B6B;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{ background:var(--amber); color:var(--bg); }
+  a{ color:inherit; }
+
+  .blueprint-bg{
+    position:fixed; inset:0; z-index:-1;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity:0.35;
+  }
+  .blueprint-bg::after{
+    content:'';
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 240px 240px;
+    opacity:0.6;
+  }
+
+  .eyebrow{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:0.72rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{ content:''; width:18px; height:1px; background:var(--amber); }
+
+  nav{
+    position:sticky; top:0; z-index:10;
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 20px 6vw;
+    background:rgba(11,18,32,0.85);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--grid-line);
+  }
+  .logo-mark{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600; font-size:0.95rem; letter-spacing:0.05em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo-mark .dot{ width:8px; height:8px; background:var(--teal); border-radius:50%; }
+  nav ul{ list-style:none; display:flex; gap:36px; }
+  nav a{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:0.8rem; letter-spacing:0.05em; text-decoration:none;
+    color:var(--paper-dim); transition:color 0.2s;
+  }
+  nav a:hover, nav a:focus-visible{ color:var(--amber); }
+
+  section{ padding: 90px 6vw; position:relative; }
+
+  /* HERO */
+  .hero{ min-height:92vh; display:flex; flex-direction:column; justify-content:center; padding-top:60px; }
+  .hero-eyebrow-row{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:48px; flex-wrap:wrap; gap:16px;}
+  .hero h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size: clamp(2.6rem, 8vw, 6.4rem);
+    line-height:0.98;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 .outline{ -webkit-text-stroke: 1.5px var(--paper-dim); color:transparent; }
+  .hero-sub{ max-width:560px; margin-top:32px; color:var(--paper-dim); font-size:1rem; }
+  .hero-actions{ display:flex; gap:16px; margin-top:48px; flex-wrap:wrap; }
+  .btn{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:0.85rem; letter-spacing:0.03em;
+    padding:16px 28px;
+    border:1px solid var(--grid-line);
+    display:inline-flex; align-items:center; gap:10px;
+    text-decoration:none;
+    transition: all 0.2s ease;
+    background:var(--bg-sheet);
+  }
+  .btn:hover, .btn:focus-visible{ border-color:var(--amber); color:var(--amber); transform:translateY(-2px); }
+  .btn.primary{ background:var(--amber); color:var(--bg); border-color:var(--amber); font-weight:600;}
+  .btn.primary:hover{ background:transparent; color:var(--amber); }
+
+  .hero-meta{
+    margin-top:auto; padding-top:60px;
+    display:flex; gap:48px; flex-wrap:wrap;
+    border-top:1px solid var(--grid-line);
+  }
+  .hero-meta div{ padding-top:20px; }
+  .hero-meta .label{ font-size:0.68rem; letter-spacing:0.15em; color:var(--paper-dim); text-transform:uppercase; margin-bottom:6px;}
+  .hero-meta .value{ font-family:'Space Grotesk', sans-serif; color:var(--teal); }
+
+  .section-head{ margin-bottom:56px; }
+  .section-head h2{
+    font-family:'Fraunces', serif; font-weight:500;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    margin-top:14px;
+  }
+
+  /* PROJECTS as test-case sheets */
+  .sheets{ display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:1px; background:var(--grid-line); border:1px solid var(--grid-line); }
+  .sheet{ background:var(--bg-sheet); padding:36px; position:relative; transition: background 0.25s ease; }
+  .sheet:hover{ background:#101c33; }
+  .sheet .sheet-no{ font-family:'Space Grotesk',sans-serif; color:var(--paper-dim); font-size:0.75rem; letter-spacing:0.1em; }
+  .sheet h3{ font-family:'Fraunces', serif; font-size:1.6rem; font-weight:500; margin:14px 0 12px; }
+  .sheet p{ color:var(--paper-dim); font-size:0.9rem; }
+  .sheet .stack{ display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+  .sheet .tag{ font-size:0.7rem; padding:4px 10px; border:1px solid var(--grid-line); color:var(--teal); letter-spacing:0.05em; }
+  .sheet .view{ display:inline-flex; align-items:center; gap:8px; margin-top:22px; font-family:'Space Grotesk',sans-serif; font-size:0.78rem; color:var(--amber); text-decoration:none; }
+  .sheet .status{ display:inline-flex; align-items:center; gap:6px; font-size:0.72rem; color:var(--teal); margin-top:10px; }
+  .sheet .status::before{ content:'✓'; }
+
+  /* SKILLS as spec table */
+  .spec-table{ border-top:1px solid var(--grid-line); }
+  .spec-row{ display:grid; grid-template-columns: 180px 1fr; border-bottom:1px solid var(--grid-line); padding:22px 0; gap:24px; }
+  .spec-row .spec-label{ font-family:'Space Grotesk',sans-serif; color:var(--amber); font-size:0.85rem; letter-spacing:0.05em; }
+  .spec-row .spec-value{ color:var(--paper-dim); display:flex; flex-wrap:wrap; gap:10px; }
+  .spec-value span{ color:var(--paper); }
+  .spec-value span::after{ content:'/'; color:var(--grid-line); margin-left:10px; }
+  .spec-value span:last-child::after{ content:''; }
+
+  /* CASE STUDY — QA test report */
+  .metrics-row{ display:grid; grid-template-columns:repeat(5, 1fr); border:1px solid var(--grid-line); margin-bottom:2px; }
+  .metric{ padding:28px 20px; border-left:1px solid var(--grid-line); text-align:center; }
+  .metric:first-child{ border-left:none; }
+  .metric .num{ font-family:'Fraunces', serif; font-size:2.4rem; font-weight:500; }
+  .metric .num.pass{ color:var(--teal); }
+  .metric .num.fail{ color:var(--red); }
+  .metric .lbl{ font-family:'Space Grotesk',sans-serif; font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--paper-dim); margin-top:6px; }
+  .bug-list{ margin-top:40px; display:flex; flex-direction:column; gap:1px; background:var(--grid-line); border:1px solid var(--grid-line); }
+  .bug-card{ background:var(--bg-sheet); padding:28px 32px; }
+  .bug-head{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px; }
+  .bug-head h4{ font-family:'Fraunces', serif; font-weight:500; font-size:1.15rem; }
+  .sev{ font-family:'Space Grotesk',sans-serif; font-size:0.7rem; letter-spacing:0.05em; padding:5px 12px; border:1px solid; text-transform:uppercase; }
+  .sev.critical{ color:var(--red); border-color:var(--red); }
+  .sev.high{ color:var(--amber); border-color:var(--amber); }
+  .bug-card p{ color:var(--paper-dim); font-size:0.88rem; margin-top:4px; }
+  .bug-card .bug-impact{ margin-top:10px; font-size:0.85rem; }
+  .bug-card .bug-impact strong{ color:var(--paper); }
+
+  @media (max-width:720px){
+    .metrics-row{ grid-template-columns:repeat(3,1fr); }
+    .metric:nth-child(4){ border-left:none; }
+  }
+
+  /* REVISION LOG (experience) */
+  .rev-log{ border-top:1px solid var(--grid-line); }
+  .rev-entry{ display:grid; grid-template-columns: 90px 140px 1fr; gap:24px; padding:28px 0; border-bottom:1px solid var(--grid-line); align-items:baseline; }
+  .rev-entry .rev-id{ font-family:'Space Grotesk',sans-serif; color:var(--teal); font-size:0.85rem; }
+  .rev-entry .rev-date{ color:var(--paper-dim); font-size:0.8rem; }
+  .rev-entry h4{ font-family:'Fraunces', serif; font-weight:500; font-size:1.25rem; margin-bottom:6px; }
+  .rev-entry p{ color:var(--paper-dim); font-size:0.88rem; }
+
+  /* CONTACT title block */
+  .title-block{ border:1px solid var(--grid-line); display:grid; grid-template-columns: 1.4fr 1fr 1fr; }
+  .title-block > div{ padding:32px; border-left:1px solid var(--grid-line); }
+  .title-block > div:first-child{ border-left:none; }
+  .title-block .label{ font-size:0.68rem; letter-spacing:0.15em; color:var(--paper-dim); text-transform:uppercase; margin-bottom:10px;}
+  .title-block h3{ font-family:'Fraunces', serif; font-size:1.8rem; font-weight:500; margin-bottom:8px; }
+  .title-block a{ color:var(--amber); text-decoration:none; font-family:'Space Grotesk',sans-serif; font-size:0.9rem; }
+  .title-block a:hover{ text-decoration:underline; }
+
+  footer{ padding:28px 6vw; border-top:1px solid var(--grid-line); display:flex; justify-content:space-between; color:var(--paper-dim); font-size:0.75rem; flex-wrap:wrap; gap:10px;}
+
+  @media (max-width: 720px){
+    nav ul{ display:none; }
+    .rev-entry{ grid-template-columns:1fr; gap:6px; }
+    .title-block{ grid-template-columns:1fr; }
+    .title-block > div{ border-left:none; border-top:1px solid var(--grid-line); }
+    .title-block > div:first-child{ border-top:none; }
+    .spec-row{ grid-template-columns:1fr; gap:8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+<div class="blueprint-bg"></div>
+
+<nav>
+  <div class="logo-mark"><span class="dot"></span>SAMRA ARSHAD</div>
+  <ul>
+    <li><a href="#work">Projects</a></li>
+    <li><a href="#qa-report">Case Study</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#log">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow-row">
+    <span class="eyebrow">Test Plan No. 001 — Rev A</span>
+    <span class="eyebrow">Status: Passed</span>
+  </div>
+  <h1>SAMRA<br><span class="outline">ARSHAD</span></h1>
+  <p class="hero-sub">Quality Assurance Engineer — I break software before users do. Manual &amp; automated testing, bug tracking, and building test frameworks that catch what matters.</p>
+  <div class="hero-actions">
+    <a class="btn primary" href="#work">View Test Cases →</a>
+    <a class="btn" href="https://github.com/samra139/saucedemo-automation" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <div class="hero-meta">
+    <div><div class="label">Focus</div><div class="value">Manual + Automation Testing</div></div>
+    <div><div class="label">Tools</div><div class="value">Playwright / Postman / JIRA</div></div>
+    <div><div class="label">Status</div><div class="value">Open to work</div></div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="section-head">
+    <span class="eyebrow">Test Suites</span>
+    <h2>Testing &amp; automation work</h2>
+  </div>
+  <div class="sheets">
+    <div class="sheet">
+      <span class="sheet-no">CASE 01</span>
+      <h3>SauceDemo Automated Regression Suite</h3>
+      <p>13 automated regression tests against the SauceDemo e-commerce site, built with Playwright's Page Object Model — covering login, inventory sorting, cart, and end-to-end checkout, with CI wired through GitHub Actions.</p>
+      <div class="stack"><span class="tag">Playwright</span><span class="tag">JavaScript</span><span class="tag">Page Object Model</span></div>
+      <div class="status">13 test cases · CI-ready</div>
+      <a class="view" href="https://github.com/samra139/saucedemo-automation" target="_blank" rel="noopener">View repository →</a>
+    </div>
+    <div class="sheet">
+      <span class="sheet-no">CASE 02</span>
+      <h3>TaskMate To-Do App — Test Case Suite</h3>
+      <p>Designed and documented 28 manual test cases across registration, login, task creation, deletion, editing, and completion flows — covering happy paths, negative tests, boundary conditions, and edge cases.</p>
+      <div class="stack"><span class="tag">Manual Testing</span><span class="tag">Test Case Design</span><span class="tag">Excel</span></div>
+      <div class="status">28 test cases · 16 High priority</div>
+      <a class="view" href="#">Add link →</a>
+    </div>
+    <div class="sheet">
+      <span class="sheet-no">CASE 03</span>
+      <h3>ShopEasy Checkout Flow — QA Test Report</h3>
+      <p>End-to-end testing of an e-commerce checkout journey — search, cart, coupons, checkout form, payment, and mobile responsiveness. Logged 3 bugs with full reproduction steps and screenshot evidence.</p>
+      <div class="stack"><span class="tag">Functional Testing</span><span class="tag">Responsive Testing</span><span class="tag">Bug Reporting</span></div>
+      <div class="status">20 test cases · 70% pass rate</div>
+      <a class="view" href="#qa-report">View full report ↓</a>
+    </div>
+    <div class="sheet">
+      <span class="sheet-no">CASE 04</span>
+      <h3>HungerFixer — Form, UI, Performance &amp; API Tests</h3>
+      <p>Extended the automation suite to a real production website, hungerfixer.ae — writing Playwright tests across four dimensions: form validation, UI checks, performance, and API response testing.</p>
+      <div class="stack"><span class="tag">Playwright</span><span class="tag">API Testing</span><span class="tag">Performance Testing</span></div>
+      <div class="status">4 test files · Real website</div>
+      <a class="view" href="https://github.com/samra139/saucedemo-automation" target="_blank" rel="noopener">View repository →</a>
+    </div>
+  </div>
+</section>
+
+<section id="qa-report">
+  <div class="section-head">
+    <span class="eyebrow">Case Study — Full QA Report</span>
+    <h2>ShopEasy checkout flow</h2>
+  </div>
+  <p style="color:var(--paper-dim); max-width:70ch; margin-bottom:36px;">End-to-end QA pass on an e-commerce checkout journey — product search, cart, coupons, checkout form, payment, order confirmation, and responsive behaviour on desktop (1440px) and mobile (iPhone 13, 390px). Tested June 16–17, 2026.</p>
+
+  <div class="metrics-row">
+    <div class="metric"><div class="num">20</div><div class="lbl">Total Cases</div></div>
+    <div class="metric"><div class="num pass">14</div><div class="lbl">Passed</div></div>
+    <div class="metric"><div class="num fail">5</div><div class="lbl">Failed</div></div>
+    <div class="metric"><div class="num">1</div><div class="lbl">Blocked</div></div>
+    <div class="metric"><div class="num fail">3</div><div class="lbl">Bugs Logged</div></div>
+  </div>
+
+  <div class="bug-list">
+    <div class="bug-card">
+      <div class="bug-head"><h4>BUG-02 — Checkout form submits with empty required address fields</h4><span class="sev critical">Critical · P1</span></div>
+      <p>Leaving Street Address and City blank still let the form proceed to payment — no validation fired on either field.</p>
+      <p class="bug-impact"><strong>Impact:</strong> orders could be created with no shipping address, blocking fulfilment.</p>
+    </div>
+    <div class="bug-card">
+      <div class="bug-head"><h4>BUG-01 — Invalid coupon accepted silently</h4><span class="sev high">High · P1</span></div>
+      <p>Entering an invalid coupon code cleared the field with no error, toast, or inline message.</p>
+      <p class="bug-impact"><strong>Impact:</strong> users have no way to know their discount failed, risking trust issues at checkout.</p>
+    </div>
+    <div class="bug-card">
+      <div class="bug-head"><h4>BUG-03 — Cart total not recalculated on quantity change</h4><span class="sev high">High · P2</span></div>
+      <p>Increasing item quantity from 1 to 3 left the subtotal and cart total unchanged until a page refresh.</p>
+      <p class="bug-impact"><strong>Impact:</strong> users could proceed expecting to pay the wrong amount.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head">
+    <span class="eyebrow">Specification</span>
+    <h2>Tools of the trade</h2>
+  </div>
+  <div class="spec-table">
+    <div class="spec-row">
+      <div class="spec-label">MANUAL TESTING</div>
+      <div class="spec-value"><span>Test Case Design</span><span>Regression</span><span>Exploratory Testing</span></div>
+    </div>
+    <div class="spec-row">
+      <div class="spec-label">AUTOMATION</div>
+      <div class="spec-value"><span>Playwright</span><span>JavaScript</span><span>Page Object Model</span></div>
+    </div>
+    <div class="spec-row">
+      <div class="spec-label">API TESTING</div>
+      <div class="spec-value"><span>Postman</span><span>REST APIs</span></div>
+    </div>
+    <div class="spec-row">
+      <div class="spec-label">BUG TRACKING</div>
+      <div class="spec-value"><span>JIRA</span><span>Trello</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="section-head">
+    <span class="eyebrow">Revision History</span>
+    <h2>Where I've worked</h2>
+  </div>
+  <div class="rev-log">
+    <div class="rev-entry">
+      <div class="rev-id">REV B</div>
+      <div class="rev-date">May — Jul 2026</div>
+      <div><h4>QA Intern, Appverse Technologies</h4><p>Two-month internship focused on manual testing — writing test cases, executing test suites, and logging bugs across web applications.</p></div>
+    </div>
+    <div class="rev-entry">
+      <div class="rev-id">REV A</div>
+      <div class="rev-date">In progress</div>
+      <div><h4>API Testing with Postman, NAVTTC</h4><p>Currently training in API testing fundamentals — requests, responses, status codes, and building test collections in Postman.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-head">
+    <span class="eyebrow">Get in touch</span>
+    <h2>Let's find bugs together</h2>
+  </div>
+  <div class="title-block">
+    <div>
+      <div class="label">Contact</div>
+      <h3>Say hello</h3>
+      <a href="mailto:arshadsamra819@gmail.com">arshadsamra819@gmail.com</a>
+    </div>
+    <div>
+      <div class="label">Elsewhere</div>
+      <p><a href="https://github.com/samra139/saucedemo-automation" target="_blank" rel="noopener">GitHub ↗</a></p>
+      <p style="margin-top:8px;"><a href="https://www.linkedin.com/in/samra-arshad-255202413" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+    </div>
+    <div>
+      <div class="label">Location</div>
+      <p style="color:var(--paper-dim)">Punjab, Pakistan</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Samra Arshad. Tested with care.</span>
+  <span>QA-001-A</span>
+</footer>
+
+</body>
+</html>
